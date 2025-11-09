@@ -34,7 +34,7 @@ defineProps({
   },
   defaultOption: {
     type: String,
-    default: 'Selecione uma opção', // Texto da opção padrão
+    default: 'Selecione uma opção',
   },
   required: {
     type: Boolean,

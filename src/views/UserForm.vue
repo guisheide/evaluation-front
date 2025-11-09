@@ -111,16 +111,13 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '../api'
 
-// Importando os novos componentes
 import BaseInput from '../components/BaseInput.vue'
 import BaseSelect from '../components/BaseSelect.vue'
 import BaseButton from '../components/BaseButton.vue'
 
-// --- Roteamento ---
 const route = useRoute()
 const router = useRouter()
 
-// --- Estado Reativo ---
 const user = ref({
   name: '',
   email: '',
@@ -134,12 +131,11 @@ const newAddress = ref({ street: '', zip_code: '' })
 const isEditMode = ref(false)
 const userId = ref(null)
 
-// --- Métodos de Lógica ---
 
 async function fetchProfiles() {
   try {
     const response = await api.get('/profiles')
-    profiles.value = response.data.data // <-- CORREÇÃO AQUI
+    profiles.value = response.data.data 
   } catch (error) {
     console.error('Erro ao buscar perfis:', error)
   }
@@ -188,7 +184,6 @@ function goBack() {
   router.push('/')
 }
 
-// --- Ciclo de Vida ---
 onMounted(() => {
   fetchProfiles()
   if (route.params.id) {

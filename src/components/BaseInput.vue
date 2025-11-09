@@ -45,6 +45,5 @@ defineProps({
   }
 })
 
-// Define o evento que será emitido quando o input mudar
 defineEmits(['update:modelValue'])
 </script>
